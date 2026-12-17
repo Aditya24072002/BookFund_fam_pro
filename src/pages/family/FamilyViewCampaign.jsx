@@ -185,7 +185,7 @@ const FamilyViewCampaign = () => {
               placeholder='Lucy Reyes'
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
-              label='Your name'
+              label='Your name *'
               labelStyle='font-semibold'
             />
             <MyInput
@@ -195,7 +195,7 @@ const FamilyViewCampaign = () => {
               placeholder='lucy@email.com'
               value={donorEmail}
               onChange={(e) => setDonorEmail(e.target.value)}
-              label='Email'
+              label='Email *'
               labelStyle='font-semibold'
             />
             <MyInput
@@ -211,7 +211,7 @@ const FamilyViewCampaign = () => {
           </div>
 
           <div className='mb-5'>
-            <p className='font-poppins font-bold text-sm text-gray-800 mb-0.5'>Checkout</p>
+            <p className='font-poppins font-bold text-sm text-gray-800 mb-0.5'>Checkout *</p>
             <p className='text-xs text-gray-500 font-poppins mb-3'>
               Confirm the details and enter your billing information.
             </p>

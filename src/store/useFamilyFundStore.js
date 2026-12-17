@@ -2,7 +2,7 @@ import { create } from "zustand";
 import { persist } from "zustand/middleware";
 
 const useFamilyFundStore = create(
-  
+  persist(
     (set, get) => ({
       // Auth / organizer
       organizer: null, // { name, email, password, familyName, phone }
@@ -199,7 +199,10 @@ const useFamilyFundStore = create(
       clearFamilyFund: () =>
         set({ organizer: null, campaign: null, lastEGiftCard: null }),
     }),
-   
+    {
+      name: "family-fund-storage",
+    }
+  )
 );
 
 export default useFamilyFundStore;

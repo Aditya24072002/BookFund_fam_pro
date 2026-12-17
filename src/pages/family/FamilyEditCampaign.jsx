@@ -106,7 +106,7 @@ const FamilyEditCampaign = () => {
         {/* Campaign name */}
         <div className='mb-5'>
           <label className='font-poppins font-semibold text-sm text-black mb-1.5 block'>
-            Campaign name
+            Campaign name *
           </label>
           <input
             type='text'
@@ -119,7 +119,7 @@ const FamilyEditCampaign = () => {
 
         {/* Children */}
         <div className='mb-5'>
-          <p className='font-poppins font-bold text-base text-black mb-3'>Your children</p>
+          <p className='font-poppins font-bold text-base text-black mb-3'>Your children *</p>
           <div className='grid grid-cols-[1fr_90px_24px] gap-2 mb-1.5'>
             <p className='font-poppins font-semibold text-xs text-gray-500'>Child&apos;s first name</p>
             <p className='font-poppins font-semibold text-xs text-gray-500'>Grade</p>

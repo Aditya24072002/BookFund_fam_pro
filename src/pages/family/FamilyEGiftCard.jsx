@@ -28,12 +28,12 @@ const FamilyEGiftCard = () => {
   return (
     <div className="w-full">
             <div className="container mx-auto px-2 lg:px-4 my-6">
-        <div className="border-[0.5px] border-solid border-black px-[71px] pt-[29px] pl-[15px] lg:pl-[30px] pr-4 lg:pr-8 pb-[56px] rounded-[20px] w-fit mx-auto bg-card-border flex flex-col items-center justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] w-full lg:max-w-[500px]">
+        <div className="border-[0.5px] border-solid border-black px-[71px] py-8  pl-[15px] lg:pl-[30px] pr-4 lg:pr-8 rounded-[20px] w-fit mx-auto bg-card-border flex flex-col items-center justify-center shadow-[0_4px_4px_0_rgba(0,0,0,0.25)] w-full lg:max-w-[500px]">
           <div className="flex justify-center mb-[19px]">
             <Gift className="h-12 w-12 text-violet-600" />
           </div>
 
-          <h1 className="text-center text-[32px] font-poppins font-bold text-black mb-[12px]">
+          <h1 className="text-center text-[32px] font-poppins font-bold text-black mb-3">
             Funds Issued!
           </h1>
 
@@ -44,12 +44,12 @@ const FamilyEGiftCard = () => {
             </p>
           )}
 
-          <p className="mx-auto text-center text-[15px] text-black font-poppins max-w-[400px] mb-[33px]">
+          <p className="mx-auto text-center text-[15px] text-black font-poppins max-w-[400px] mb-4">
             Your funds have been successfully converted. Use the code below at your Bookworm
             Central fair.
           </p>
 
-          <div className="rounded-[28px] border border-black [border-width:0.5px] bg-white shadow-sm pt-[13px] px-8 pb-[20px] mb-10">
+          <div className="rounded-[28px] border border-black [border-width:0.5px] bg-white shadow-sm pt-[13px] px-8 pb-[20px] mb-4">
             <p className="text-center text-[15px] font-medium font-poppins text-black">
               Redemption Code
             </p>

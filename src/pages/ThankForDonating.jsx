@@ -19,11 +19,27 @@ const ThankForDonating = () => {
     //   const donatedAmount = location.state?.donatedAmount;
     //   const uuid = location.state?.uuid;
     //   const campaign = location.state?.campaign;
+      const isFamilyFlow = Boolean(location.state?.familyFlow);
+      const familyDonatedAmount = location.state?.donatedAmount;
       const [receiptStatus, setReceiptStatus] = useState("sending");
       const receiptPayload = location.state?.receiptPayload;
       const receiptRequested = useRef(false);
       const params = new URLSearchParams(location.search);
        const paymentid = params.get("reference");
+
+      const displayAmount = isFamilyFlow
+        ? Number(familyDonatedAmount || 0)
+        : Number(paymentDetails?.amount || 0);
+
+      const handleReturnToCampaign = () => {
+        if (isFamilyFlow) {
+          navigate('/family/view-campaign');
+          return;
+        }
+        navigate(
+          `/campaign/view-campaign?fund=${paymentDetails?.fund_code}&campaign=${paymentDetails?.campaign_id}`
+        );
+      };
 
       // Send the donation receipt email once (payload comes from ViewCampaign via navigate state)
       useEffect(() => {
@@ -42,6 +58,8 @@ const ThankForDonating = () => {
       }, [receiptPayload]);
 
       useEffect(() => {
+        // Family flow has no payment reference — skip API
+        if (isFamilyFlow || !paymentid) return;
 
         try {
             const fetchPaymentDetails = async() =>{
@@ -53,7 +71,7 @@ const ThankForDonating = () => {
             console.log(error);            
         }      
        
-      }, [paymentid])
+      }, [paymentid, isFamilyFlow])
 
     const handleFacebookShare = () => {
         const fundCode = paymentDetails?.fund_code;
@@ -111,7 +129,7 @@ const ThankForDonating = () => {
                         </p>
                         <div className='border-[0.5px] border-mist-gray rounded-[10px] pt-[15px] pb-2.5 flex flex-col items-center justify-center w-full bg-white mb-[22px]'>
                             <p className='text-slate-gray font-poppins text-sm font-semibold'>AMOUNT DONATED</p>
-                            <p className='text-outline-border font-poppins text-[36px] font-semibold'>${Number(paymentDetails?.amount).toFixed(2)}</p>
+                            <p className='text-outline-border font-poppins text-[36px] font-semibold'>${displayAmount.toFixed(2)}</p>
                         </div>
                         <p className='text-black font-poppins text-sm '>Receipt sent to your email</p>
                     </div>
@@ -137,7 +155,7 @@ const ThankForDonating = () => {
                             <p className='text-black font-poppins text-base font-medium'>Copy Campaign Link</p>
                         </div>
 
-                          <MyButton variant='primary' text="Return to Campaign" style='w-full lg:w-3/4 mx-auto flex mb-3' onClick={()=>navigate(`/campaign/view-campaign?fund=${paymentDetails?.fund_code}&campaign=${paymentDetails?.campaign_id}`)}/>
+                          <MyButton variant='primary' text="Return to Campaign" style='w-full lg:w-3/4 mx-auto flex mb-3' onClick={handleReturnToCampaign}/>
                     {/* </div> */}
 
                 </div>

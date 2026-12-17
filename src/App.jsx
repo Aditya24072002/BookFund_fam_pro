@@ -23,6 +23,15 @@ import MainLayout from './section/layout/MainLayout'
 import ForgotPassword from './pages/ForgotPassword'
 import NotFound from './pages/NotFound'
 
+// Family flow pages
+import FamilyCreateBookFund from './pages/family/FamilyCreateBookFund'
+import FamilyDashboard from './pages/family/FamilyDashboard'
+import FamilyViewCampaign from './pages/family/FamilyViewCampaign'
+import FamilyEditCampaign from './pages/family/FamilyEditCampaign'
+import FamilyTransactions from './pages/family/FamilyTransactions'
+import FamilyEditProfile from './pages/family/FamilyEditProfile'
+import FamilyEGiftCard from './pages/family/FamilyEGiftCard'
+
 
 function App() {
   const {user, loader} = useSelector((state) => state.auth);
@@ -70,6 +79,16 @@ function App() {
           <Route path="/e-gift-card/:redemptionId" element={<EGiftCard />} />
           <Route path="/campaign/view-campaign" element={<ViewCampaign />} />
           <Route path="/thank-you" element={<ThankForDonating />} />
+
+          {/* Family flow routes */}
+          <Route path="/create-family-bookfund" element={<FamilyCreateBookFund />} />
+          <Route path="/family-dashboard" element={<FamilyDashboard />} />
+          <Route path="/family/view-campaign" element={<FamilyViewCampaign />} />
+          <Route path="/family/edit-campaign" element={<FamilyEditCampaign />} />
+          <Route path="/family/transactions" element={<FamilyTransactions />} />
+          <Route path="/family/edit-profile" element={<FamilyEditProfile />} />
+          <Route path="/family/e-gift-card" element={<FamilyEGiftCard />} />
+
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

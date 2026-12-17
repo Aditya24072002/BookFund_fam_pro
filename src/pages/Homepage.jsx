@@ -10,15 +10,31 @@ const Homepage = () => {
         Welcome to BookFund
       </p>
       <p className="leading-heading font-poppins text-lg lg:text-xl mb-[48px] lg:mb-[78px] text-center">
-        Invite families to give the gift of books.
+        Gather donations easily and guarantee that every child heads home with a new story.
       </p>
-      <div className='flex flex-col lg:flex-row items-center justify-center gap-6 w-full lg:w-fit'>
-        <MyButton variant = "primary" text = "Start a Fund" onClick={()=>navigate("/create-bookfund")} style='w-full flex-1'/>
-        <MyButton variant = "secondary" text = "Login" onClick={()=>navigate("/log-in")} style='w-full flex-1'/>
-
+      <div className='flex flex-col items-center justify-center gap-4 w-full lg:w-fit'>
+        <div className='flex flex-col lg:flex-row items-center justify-center gap-4 w-full'>
+          <MyButton
+            variant="primary"
+            text="For Teachers & Schools"
+            onClick={() => navigate("/create-bookfund")}
+            style='w-full flex-1'
+          />
+          <MyButton
+            variant="primary"
+            text="For Families"
+            onClick={() => navigate("/create-family-bookfund")}
+            style='w-full flex-1'
+          />
+        </div>
+        <MyButton
+          variant="secondary"
+          text="Login"
+          onClick={() => navigate("/log-in")}
+          style='w-full'
+        />
       </div>
     </div>
   )
 }
 export default Homepage
-

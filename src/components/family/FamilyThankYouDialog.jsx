@@ -28,10 +28,20 @@ const FamilyThankYouDialog = ({ open, onOpenChange, donation, childName }) => {
 
   const handleSend = () => {
     if (!donation?.id) return
+
+    if (!to.trim()) {
+      toast.error('Please enter who this note is to')
+      return
+    }
+    if (!forChild.trim()) {
+      toast.error('Please enter who this note is for')
+      return
+    }
     if (!message.trim()) {
       toast.error('Please enter a message')
       return
     }
+
     markThankYouSent(donation.id)
     toast.success('Thank you note sent!')
     onOpenChange(false)
@@ -65,6 +75,7 @@ const FamilyThankYouDialog = ({ open, onOpenChange, donation, childName }) => {
             <input
               type="text"
               value={to}
+               disabled
               onChange={(e) => setTo(e.target.value)}
               className="w-full border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-base px-4 py-3 bg-white"
             />
@@ -77,6 +88,7 @@ const FamilyThankYouDialog = ({ open, onOpenChange, donation, childName }) => {
             <input
               type="text"
               value={forChild}
+               disabled
               onChange={(e) => setForChild(e.target.value)}
               className="w-full border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-base px-4 py-3 bg-white"
             />

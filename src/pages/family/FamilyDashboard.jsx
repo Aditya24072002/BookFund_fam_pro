@@ -203,76 +203,84 @@ const FamilyDashboard = () => {
             </div>
 
             {/* Recent Donations */}
-            <div className="bg-white border border-gray-200 rounded-[16px] overflow-hidden shadow-[0_4px_4px_0_rgba(0,0,0,0.06)]">
-              <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
-                <h2 className="font-poppins font-bold text-base text-gray-800">
-                  Recent Donations
-                </h2>
-                <button
-                  type="button"
-                  className="text-sm font-poppins text-primary-color hover:underline"
-                  onClick={() => navigate("/family/transactions")}
-                >
-                  View all transactions
-                </button>
-              </div>
-              {(campaign.donations || []).length === 0 ? (
-                <p className="px-5 py-10 text-center text-gray-500 font-poppins text-sm">
-                  No donations yet. Share your campaign link to get started!
-                </p>
-              ) : (
-                <div className="overflow-x-auto">
-                  <table className="w-full text-sm font-poppins">
-                    <thead>
-                      <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
-                        <th className="px-5 py-2.5 font-medium">Date</th>
-                        <th className="px-3 py-2.5 font-medium">Donor</th>
-                        <th className="px-3 py-2.5 font-medium">For</th>
-                        <th className="px-3 py-2.5 font-medium">Amount</th>
-                        <th className="px-3 py-2.5 font-medium">Message</th>
-                        <th className="px-5 py-2.5 font-medium"></th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100">
-                      {(campaign.donations || []).map((don) => (
-                        <tr key={don.id}>
-                          <td className="px-5 py-3.5 text-gray-600 whitespace-nowrap">
-                            {don.date}
-                          </td>
-                          <td className="px-3 py-3.5 text-gray-800">
-                            {don.donor}
-                          </td>
-                          <td className="px-3 py-3.5 text-gray-800">
-                            {getChildName(don.childId)}
-                          </td>
-                          <td className="px-3 py-3.5 font-semibold text-emrald-green whitespace-nowrap">
-                            ${Number(don.amount).toLocaleString()}
-                          </td>
-                          <td className="px-3 py-3.5 text-gray-500 max-w-[140px] truncate">
-                            {don.message || "—"}
-                          </td>
-                          <td className="px-5 py-3.5 text-right whitespace-nowrap">
-                            {don.thankYouSent ? (
-                              <span className="text-emrald-green text-xs font-semibold">
-                                ✓ Sent
-                              </span>
-                            ) : (
-                              <button
-                                type="button"
-                                className="text-xs font-semibold text-primary-color bg-primary-light px-3 py-1.5 rounded-md hover:opacity-90 transition"
-                                onClick={() => openThankYou(don)}
-                              >
-                                Send Thank You
-                              </button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-            </div>
+            {/* Recent Donations */}
+<div className="bg-white border border-gray-200 rounded-[16px] overflow-hidden shadow-[0_4px_4px_0_rgba(0,0,0,0.06)]">
+  <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
+    <h2 className="font-poppins font-bold text-base text-gray-800">
+      Recent Donations
+    </h2>
+    <button
+      type="button"
+      className="text-sm font-poppins text-primary-color hover:underline"
+      onClick={() => navigate("/family/transactions")}
+    >
+      View all transactions
+    </button>
+  </div>
+
+  <div className="overflow-x-auto">
+    <table className="w-full text-sm font-poppins">
+      <thead>
+        <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
+          <th className="px-5 py-2.5 font-medium">Date</th>
+          <th className="px-3 py-2.5 font-medium">Donor</th>
+          <th className="px-3 py-2.5 font-medium">For</th>
+          <th className="px-3 py-2.5 font-medium">Amount</th>
+          <th className="px-3 py-2.5 font-medium">Message</th>
+          <th className="px-5 py-2.5 font-medium"></th>
+        </tr>
+      </thead>
+
+      <tbody className="divide-y divide-gray-100">
+        {(campaign.donations || []).length === 0 ? (
+          <tr>
+            <td
+              colSpan={6}
+              className="px-5 py-10 text-center text-gray-500 font-poppins text-sm"
+            >
+              No donations yet. Share your campaign link to get started!
+            </td>
+          </tr>
+        ) : (
+          (campaign.donations || []).map((don) => (
+            <tr key={don.id}>
+              <td className="px-5 py-3.5 text-gray-600 whitespace-nowrap">
+                {don.date}
+              </td>
+              <td className="px-3 py-3.5 text-gray-800">
+                {don.donor}
+              </td>
+              <td className="px-3 py-3.5 text-gray-800">
+                {getChildName(don.childId)}
+              </td>
+              <td className="px-3 py-3.5 font-semibold text-emrald-green whitespace-nowrap">
+                ${Number(don.amount).toLocaleString()}
+              </td>
+              <td className="px-3 py-3.5 text-gray-500 max-w-[140px] truncate">
+                {don.message || "—"}
+              </td>
+              <td className="px-5 py-3.5 text-right whitespace-nowrap">
+                {don.thankYouSent ? (
+                  <span className="text-emrald-green text-xs font-semibold">
+                    ✓ Sent
+                  </span>
+                ) : (
+                  <button
+                    type="button"
+                    className="text-xs font-semibold text-primary-color bg-primary-light px-3 py-1.5 rounded-md hover:opacity-90 transition"
+                    onClick={() => openThankYou(don)}
+                  >
+                    Send Thank You
+                  </button>
+                )}
+              </td>
+            </tr>
+          ))
+        )}
+      </tbody>
+    </table>
+  </div>
+</div>
           </div>
 
           {/* RIGHT sidebar */}

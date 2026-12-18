@@ -87,46 +87,60 @@ const FamilyTransactions = () => {
             </button>
           </div>
 
-          {transactions.length === 0 ? (
-            <p className="px-5 py-10 text-center text-gray-500 font-poppins text-sm">
-              No transactions yet.
-            </p>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-sm font-poppins">
-                <thead>
-                  <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
-                    <th className="px-5 py-2.5 font-medium">Date</th>
-                    <th className="px-3 py-2.5 font-medium">Type</th>
-                    <th className="px-3 py-2.5 font-medium">Name</th>
-                    <th className="px-3 py-2.5 font-medium">Child</th>
-                    <th className="px-3 py-2.5 font-medium">Amount</th>
-                    <th className="px-5 py-2.5 font-medium">Note</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-gray-100">
-                  {transactions.map((t) => (
-                    <tr key={t.id}>
-                      <td className="px-5 py-3.5 text-gray-600 whitespace-nowrap">{t.date}</td>
-                      <td className="px-3 py-3.5 text-gray-800">{t.type}</td>
-                      <td className="px-3 py-3.5 text-gray-800">{t.name}</td>
-                      <td className="px-3 py-3.5 text-gray-800">{getChildName(t.childId)}</td>
-                      <td
-                        className={`px-3 py-3.5 font-semibold whitespace-nowrap ${
-                          Number(t.amount) > 0 ? 'text-emrald-green' : 'text-gray-500'
-                        }`}
-                      >
-                        {Number(t.amount) > 0 ? `$${Number(t.amount).toLocaleString()}` : '$0'}
-                      </td>
-                      <td className="px-5 py-3.5 text-gray-500 max-w-[200px] truncate">
-                        {t.note || '—'}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          )}
+          <div className="overflow-x-auto">
+  <table className="w-full text-sm font-poppins">
+    <thead>
+      <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
+        <th className="px-5 py-2.5 font-medium">Date</th>
+        <th className="px-3 py-2.5 font-medium">Type</th>
+        <th className="px-3 py-2.5 font-medium">Name</th>
+        <th className="px-3 py-2.5 font-medium">Child</th>
+        <th className="px-3 py-2.5 font-medium">Amount</th>
+        <th className="px-5 py-2.5 font-medium">Note</th>
+      </tr>
+    </thead>
+
+    <tbody className="divide-y divide-gray-100">
+      {transactions.length === 0 ? (
+        <tr>
+          <td
+            colSpan={6}
+            className="px-5 py-10 text-center text-gray-500 font-poppins text-sm"
+          >
+            No transactions yet.
+          </td>
+        </tr>
+      ) : (
+        transactions.map((t) => (
+          <tr key={t.id}>
+            <td className="px-5 py-3.5 text-gray-600 whitespace-nowrap">
+              {t.date}
+            </td>
+            <td className="px-3 py-3.5 text-gray-800">{t.type}</td>
+            <td className="px-3 py-3.5 text-gray-800">{t.name}</td>
+            <td className="px-3 py-3.5 text-gray-800">
+              {getChildName(t.childId)}
+            </td>
+            <td
+              className={`px-3 py-3.5 font-semibold whitespace-nowrap ${
+                Number(t.amount) > 0
+                  ? 'text-emrald-green'
+                  : 'text-gray-500'
+              }`}
+            >
+              {Number(t.amount) > 0
+                ? `$${Number(t.amount).toLocaleString()}`
+                : '$0'}
+            </td>
+            <td className="px-5 py-3.5 text-gray-500 max-w-[200px] truncate">
+              {t.note || '—'}
+            </td>
+          </tr>
+        ))
+      )}
+    </tbody>
+  </table>
+</div>
         </div>
       </div>
     </div>

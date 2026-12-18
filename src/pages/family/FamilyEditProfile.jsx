@@ -39,14 +39,31 @@ const FamilyEditProfile = () => {
     )
   }
 
+  const isValidEmail = (email) =>
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim())
+
   const handleChange = (e) => {
     const { name, value } = e.target
+
+    // Phone: digits only, max 10
+    if (name === 'phone') {
+      const digitsOnly = value.replace(/\D/g, '').slice(0, 10)
+      setForm((prev) => ({ ...prev, phone: digitsOnly }))
+      return
+    }
+
     setForm((prev) => ({ ...prev, [name]: value }))
   }
 
   const handleSave = () => {
     if (!form.name.trim()) return toast.error('Please enter your name')
     if (!form.email.trim()) return toast.error('Please enter your email')
+    if (!isValidEmail(form.email)) {
+      return toast.error('Please enter a valid email (example@domain.com)')
+    }
+    if (form.phone && form.phone.length !== 10) {
+      return toast.error('Phone number must be 10 digits')
+    }
     if (!form.familyName.trim()) return toast.error('Please enter family name')
 
     updateOrganizer({

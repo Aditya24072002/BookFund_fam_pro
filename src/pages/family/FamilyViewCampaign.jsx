@@ -7,6 +7,34 @@ import { useNavigate } from 'react-router-dom'
 
 const PRESET_AMOUNTS = [10, 25, 50, 100]
 
+const isValidEmail = (email) =>
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || '').trim())
+
+/** Allow only non-negative amount typing; normalize to 2 decimals on blur */
+const sanitizeAmountInput = (raw) => {
+  let v = String(raw || '')
+  // strip minus and non-numeric except one dot
+  v = v.replace(/-/g, '')
+  v = v.replace(/[^\d.]/g, '')
+  const parts = v.split('.')
+  if (parts.length > 2) {
+    v = parts[0] + '.' + parts.slice(1).join('')
+  }
+  // limit to 2 decimal places while typing
+  const [whole, frac] = v.split('.')
+  if (frac !== undefined) {
+    v = `${whole}.${frac.slice(0, 2)}`
+  }
+  return v
+}
+
+const toTwoDecimals = (raw) => {
+  if (raw === '' || raw === null || raw === undefined) return ''
+  const n = Number(raw)
+  if (Number.isNaN(n) || n < 0) return ''
+  return n.toFixed(2)
+}
+
 const FamilyViewCampaign = () => {
   const navigate = useNavigate()
   const { organizer, campaign, addDonation } = useFamilyFundStore()
@@ -37,19 +65,76 @@ const FamilyViewCampaign = () => {
   }
 
   const selectedChild = campaign.children?.find((c) => c.id === selectedChildId)
-  const effectiveAmount = customAmount ? Number(customAmount) : amount
+  const effectiveAmount = customAmount !== '' ? Number(customAmount) : amount
+
+  const handleCardNumberChange = (e) => {
+    // digits only, max 16
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 16)
+    setCardNumber(digits)
+  }
+
+  const handleExpiryChange = (e) => {
+    // MM/YY format
+    let v = e.target.value.replace(/[^\d]/g, '')
+    if (v.length > 2 && !v.includes('/')) {
+      v = v.slice(0, 2) + '/' + v.slice(2)
+    }
+    v = v.slice(0, 5)
+    setExpiry(v)
+  }
+
+  const handleCvvChange = (e) => {
+    // 3–4 digits
+    const digits = e.target.value.replace(/\D/g, '').slice(0, 4)
+    setCvv(digits)
+  }
+
+  const handleCustomAmountChange = (e) => {
+    setCustomAmount(sanitizeAmountInput(e.target.value))
+  }
+
+  const handleCustomAmountBlur = () => {
+    if (customAmount === '') return
+    setCustomAmount(toTwoDecimals(customAmount))
+  }
 
   const handleDonate = () => {
     if (!selectedChildId) return toast.error('Please select a child to support')
-    if (!effectiveAmount || effectiveAmount <= 0) return toast.error('Please enter a valid amount')
+
+    const finalAmount =
+      customAmount !== '' ? Number(toTwoDecimals(customAmount) || 0) : Number(amount)
+
+    if (!finalAmount || finalAmount <= 0) {
+      return toast.error('Please enter a valid amount')
+    }
     if (!donorName.trim()) return toast.error('Please enter your name')
     if (!donorEmail.trim()) return toast.error('Please enter your email')
+    if (!isValidEmail(donorEmail)) {
+      return toast.error('Please enter a valid email (example@domain.com)')
+    }
+
+    // Card validation
+    if (!cardNumber || cardNumber.length < 13 || cardNumber.length > 16) {
+      return toast.error('Please enter a valid card number (13–16 digits)')
+    }
+    if (!/^\d{2}\/\d{2}$/.test(expiry)) {
+      return toast.error('Please enter expiry as MM/YY')
+    }
+    const [mm] = expiry.split('/').map(Number)
+    if (mm < 1 || mm > 12) {
+      return toast.error('Please enter a valid expiry month (01–12)')
+    }
+    if (!cvv || cvv.length < 3) {
+      return toast.error('Please enter a valid CVV (3–4 digits)')
+    }
+
+    const normalizedAmount = Number(finalAmount.toFixed(2))
 
     addDonation({
       donor: donorName.trim(),
       donorEmail: donorEmail.trim(),
       childId: selectedChildId,
-      amount: effectiveAmount,
+      amount: normalizedAmount,
       message: message.trim(),
     })
 
@@ -57,7 +142,7 @@ const FamilyViewCampaign = () => {
     navigate('/thank-you', {
       state: {
         familyFlow: true,
-        donatedAmount: effectiveAmount,
+        donatedAmount: normalizedAmount,
         childName: selectedChild?.firstName,
         donorName: donorName.trim(),
         campaignName: campaign.name,
@@ -167,11 +252,12 @@ const FamilyViewCampaign = () => {
             <div className='relative'>
               <span className='absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-inter'>$</span>
               <input
-                type='number'
-                min='1'
-                placeholder='0'
+                type='text'
+                inputMode='decimal'
+                placeholder='0.00'
                 value={customAmount}
-                onChange={(e) => setCustomAmount(e.target.value)}
+                onChange={handleCustomAmountChange}
+                onBlur={handleCustomAmountBlur}
                 className='w-full border border-solid border-gray-300 rounded-md outline-none ring-0 focus:ring-0 text-gray-700 font-inter text-base pl-7 pr-4 py-3 bg-white h-auto'
               />
             </div>
@@ -218,24 +304,27 @@ const FamilyViewCampaign = () => {
             <div className='flex flex-col gap-2'>
               <input
                 type='text'
+                inputMode='numeric'
                 placeholder='Card number'
                 value={cardNumber}
-                onChange={(e) => setCardNumber(e.target.value)}
+                onChange={handleCardNumberChange}
                 className='w-full border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-base px-4 py-3 bg-white'
               />
               <div className='grid grid-cols-2 gap-2'>
                 <input
                   type='text'
+                  inputMode='numeric'
                   placeholder='MM/YY'
                   value={expiry}
-                  onChange={(e) => setExpiry(e.target.value)}
+                  onChange={handleExpiryChange}
                   className='w-full border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-base px-4 py-3 bg-white'
                 />
                 <input
                   type='text'
+                  inputMode='numeric'
                   placeholder='CVV'
                   value={cvv}
-                  onChange={(e) => setCvv(e.target.value)}
+                  onChange={handleCvvChange}
                   className='w-full border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-base px-4 py-3 bg-white'
                 />
               </div>

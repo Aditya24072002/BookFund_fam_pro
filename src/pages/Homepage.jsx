@@ -15,17 +15,18 @@ const Homepage = () => {
       <div className='flex flex-col items-center justify-center gap-4 w-full lg:w-fit'>
         <div className='flex flex-col lg:flex-row items-center justify-center gap-4 w-full'>
           <MyButton
-            variant="primary"
-            text="For Teachers & Schools"
-            onClick={() => navigate("/create-bookfund")}
-            style='w-full flex-1'
-          />
-          <MyButton
-            variant="primary"
-            text="For Families"
-            onClick={() => navigate("/create-family-bookfund")}
-            style='w-full flex-1'
-          />
+  variant="primary"
+  text="For Teachers & Schools"
+  onClick={() => navigate("/create-bookfund")}
+  style="w-full flex-1 !px-8 whitespace-nowrap"
+/>
+
+<MyButton
+  variant="primary"
+  text="For Families"
+  onClick={() => navigate("/create-family-bookfund")}
+  style="w-full flex-1 !px-8 whitespace-nowrap"
+/>
         </div>
         <MyButton
           variant="secondary"

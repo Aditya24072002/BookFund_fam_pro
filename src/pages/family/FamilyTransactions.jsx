@@ -3,6 +3,7 @@ import useFamilyFundStore from '@/store/useFamilyFundStore'
 import React, { useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import toast from 'react-hot-toast'
+import { ArrowBigLeft } from 'lucide-react'
 
 const FamilyTransactions = () => {
   const navigate = useNavigate()
@@ -56,7 +57,21 @@ const FamilyTransactions = () => {
 
   return (
     <div className="w-full">
-            <div className="container mx-auto px-2 lg:px-4 py-6 lg:py-10">
+      <div className="container mx-auto px-2 lg:px-4 py-6 lg:py-10">
+        <div className='container mx-auto   py-2'>
+                <p
+                  onClick={() => navigate('/family-dashboard')}
+                  className='group flex items-center gap-2 cursor-pointer w-fit font-poppins font-semibold text-[13px] transition-all duration-300 ease-in-out active:translate-y-0.5 relative z-50'
+                >
+                  <span className='bg-primary-color group-hover:bg-primary-color-dark rounded-full p-2 flex items-center justify-center transition-all duration-300 ease-in-out'>
+                    <ArrowBigLeft color='#FFF' fill='#FFF' size={20} />
+                  </span>
+                  <span className='text-purple-purple-500 group-hover:text-primary-color-dark transition-all duration-300 ease-in-out'>
+                    Back
+                  </span>
+                </p>
+              </div>
+
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
           <h1 className="text-gray-800 text-xl lg:text-2xl font-poppins font-bold">
             Transaction History

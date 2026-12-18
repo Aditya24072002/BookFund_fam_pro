@@ -87,9 +87,14 @@ const FamilyCreateBookFund = () => {
               placeholder='Ana Reyes'
               value={formData.name}
               onChange={handleChange}
-              label='Your name *'
+              label={<>Your name<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
+            {/* label={
+  <span className="inline-flex gap-0">
+    Your name<span className="text-red-500">*</span>
+  </span>
+} */}
             <MyInput
               forId='email'
               type='email'
@@ -97,7 +102,7 @@ const FamilyCreateBookFund = () => {
               placeholder='ana.reyes@email.com'
               value={formData.email}
               onChange={handleChange}
-              label='Email *'
+              label={<>Email<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
           </div>
@@ -109,7 +114,7 @@ const FamilyCreateBookFund = () => {
               placeholder='••••••••'
               value={formData.password}
               onChange={handleChange}
-              label='Password *'
+              label={<>Password<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
             <MyInput
@@ -119,7 +124,7 @@ const FamilyCreateBookFund = () => {
               placeholder='••••••••'
               value={formData.confirmPassword}
               onChange={handleChange}
-              label='Confirm password *'
+              label={<>Confirm Password<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
           </div>
@@ -130,7 +135,7 @@ const FamilyCreateBookFund = () => {
             placeholder='The Reyes Family'
             value={formData.familyName}
             onChange={handleChange}
-            label='Family name (shown to donors) *'
+            label={<>Family name (shown to donors)<span className="text-red-500">*</span></>}
             labelStyle='font-semibold'
           />
         </div>
@@ -138,7 +143,7 @@ const FamilyCreateBookFund = () => {
         <div className='border-t border-gray-200 my-5' />
 
         <div className='mb-4'>
-          <p className='font-poppins font-bold text-base text-black mb-3'>Your children *</p>
+          <p className='font-poppins font-bold text-base text-black mb-3'>Your children<span className="text-red-500">  *</span></p>
           <p className='font-poppins font-semibold text-sm text-black mb-2'>Child&apos;s first name</p>
           <div className='flex flex-col gap-3'>
             {children.map((child, index) => (

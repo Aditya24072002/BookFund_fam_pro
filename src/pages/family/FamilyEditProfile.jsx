@@ -3,6 +3,7 @@ import useFamilyFundStore from '@/store/useFamilyFundStore'
 import React, { useEffect, useState } from 'react'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
+import { ArrowBigLeft } from 'lucide-react'
 
 const FamilyEditProfile = () => {
   const navigate = useNavigate()
@@ -78,7 +79,20 @@ const FamilyEditProfile = () => {
 
   return (
     <div className="w-full">
-            <div className="flex items-center justify-center my-6 lg:my-11 container mx-auto px-2 lg:px-4">
+      <div className="container mx-auto px-2 lg:px-4 pt-6">
+        <p
+          onClick={() => navigate('/family-dashboard')}
+          className="group flex items-center gap-2 cursor-pointer w-fit font-poppins font-semibold text-[13px] transition-all duration-300 ease-in-out active:translate-y-0.5 relative z-50"
+        >
+          <span className="bg-primary-color group-hover:bg-primary-color-dark rounded-full p-2 flex items-center justify-center transition-all duration-300 ease-in-out">
+            <ArrowBigLeft color="#FFF" fill="#FFF" size={20} />
+          </span>
+          <span className="text-purple-purple-500 group-hover:text-primary-color-dark transition-all duration-300 ease-in-out">
+            Back
+          </span>
+        </p>
+      </div>
+      <div className="flex items-center justify-center my-6 lg:my-11 container mx-auto px-2 lg:px-4">
         <div className="border border-solid rounded-[20px] border-gray-200 pt-[24px] px-[24px] lg:px-[40px] pb-[32px] bg-white shadow-[0_12px_40px_rgba(0,0,0,0.10)] w-full max-w-[460px]">
           <p className="text-gray-800 text-[22px] font-poppins font-bold mb-6">
             Edit Your Profile

@@ -1,6 +1,7 @@
 import MyButton from '@/components/common/MyButton'
 import MyInput from '@/components/common/MyInput'
 import useFamilyFundStore from '@/store/useFamilyFundStore'
+import { ArrowBigLeft } from 'lucide-react'
 import React, { useState } from 'react'
 import toast from 'react-hot-toast'
 import { useNavigate } from 'react-router-dom'
@@ -12,21 +13,35 @@ const isValidEmail = (email) =>
 
 /** Allow only non-negative amount typing; normalize to 2 decimals on blur */
 const sanitizeAmountInput = (raw) => {
-  let v = String(raw || '')
-  // strip minus and non-numeric except one dot
-  v = v.replace(/-/g, '')
-  v = v.replace(/[^\d.]/g, '')
-  const parts = v.split('.')
+    let v = String(raw || "");
+
+  // Prevent 0 as the first digit
+  if (v.startsWith("0")) {
+    v = v.slice(1);
+  }
+
+  // Remove minus and non-numeric characters except one decimal point
+  v = v.replace(/-/g, "");
+  v = v.replace(/[^\d.]/g, "");
+
+  const parts = v.split(".");
   if (parts.length > 2) {
-    v = parts[0] + '.' + parts.slice(1).join('')
+    v = parts[0] + "." + parts.slice(1).join("");
   }
-  // limit to 2 decimal places while typing
-  const [whole, frac] = v.split('.')
+
+  // Prevent 0 as the first digit
+  if (v.startsWith("0") && v.length > 1 && v[1] !== ".") {
+    v = v.replace(/^0+/, "");
+  }
+
+  // Limit to 2 decimal places while typing
+  const [whole, frac] = v.split(".");
   if (frac !== undefined) {
-    v = `${whole}.${frac.slice(0, 2)}`
+    v = `${whole}.${frac.slice(0, 2)}`;
   }
-  return v
-}
+
+  return v;
+};
 
 const toTwoDecimals = (raw) => {
   if (raw === '' || raw === null || raw === undefined) return ''
@@ -152,7 +167,20 @@ const FamilyViewCampaign = () => {
 
   return (
     <div className='w-full'>
-          <div className='container mx-auto px-2 lg:px-4 py-6 lg:py-10'>
+      <div className='container mx-auto px-2 lg:px-4 py-6 lg:py-10'>
+        <div className='container mx-auto px-2 lg:px-4 pt-2'>
+        <p
+          onClick={() => navigate('/family-dashboard')}
+          className='group flex items-center gap-2 cursor-pointer w-fit font-poppins font-semibold text-[13px] transition-all duration-300 ease-in-out active:translate-y-0.5 relative z-50'
+        >
+          <span className='bg-primary-color group-hover:bg-primary-color-dark rounded-full p-2 flex items-center justify-center transition-all duration-300 ease-in-out'>
+            <ArrowBigLeft color='#FFF' fill='#FFF' size={20} />
+          </span>
+          <span className='text-purple-purple-500 group-hover:text-primary-color-dark transition-all duration-300 ease-in-out'>
+            Back
+          </span>
+        </p>
+      </div>
       <div className='max-w-[900px] mx-auto grid grid-cols-1 lg:grid-cols-2 border border-gray-200 rounded-[20px] overflow-hidden shadow-[0_12px_40px_rgba(0,0,0,0.08)] bg-white'>
         {/* LEFT */}
         <div className='p-6 lg:p-8 bg-white'>
@@ -271,7 +299,7 @@ const FamilyViewCampaign = () => {
               placeholder='Lucy Reyes'
               value={donorName}
               onChange={(e) => setDonorName(e.target.value)}
-              label='Your name *'
+              label={<>Your name<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
             <MyInput
@@ -281,7 +309,7 @@ const FamilyViewCampaign = () => {
               placeholder='lucy@email.com'
               value={donorEmail}
               onChange={(e) => setDonorEmail(e.target.value)}
-              label='Email *'
+              label={<>Email<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
             <MyInput
@@ -297,7 +325,7 @@ const FamilyViewCampaign = () => {
           </div>
 
           <div className='mb-5'>
-            <p className='font-poppins font-bold text-sm text-gray-800 mb-0.5'>Checkout *</p>
+            <p className='font-poppins font-bold text-sm text-gray-800 mb-0.5'>Checkout <span className="text-red-500">*</span></p>
             <p className='text-xs text-gray-500 font-poppins mb-3'>
               Confirm the details and enter your billing information.
             </p>

@@ -80,20 +80,20 @@ const FamilyDashboard = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <button
-              type="button"
-              onClick={() => navigate("/family/edit-campaign")}
-              className="px-5 py-2.5 rounded-md border border-gray-300 bg-white text-gray-800 font-poppins font-semibold text-sm hover:bg-gray-50 transition"
-            >
-              Edit Campaign
-            </button>
-            <MyButton
-              variant="primary"
-              text="View Campaign Page"
-              onClick={() => navigate("/family/view-campaign")}
-              style="min-w-[160px]"
-            />
-          </div>
+  <MyButton
+    variant="outline"
+    text="Edit Campaign"
+    onClick={() => navigate("/family/edit-campaign")}
+    style="!text-base !px-6 !py-2 !min-w-[140px] !h-auto !bg-white !border !border-gray-200 !text-purple-600"
+  />
+
+  <MyButton
+    variant="primary"
+    text="View Campaign Page"
+    onClick={() => navigate("/family/view-campaign")}
+    style="!text-base !px-6 !py-2 !min-w-[140px] !h-auto"
+  />
+</div>
         </div>
 
         <div className="grid grid-cols-1 xl:grid-cols-[1fr_280px] gap-6 items-start">

@@ -149,61 +149,60 @@ const FamilyDashboard = () => {
               </div>
             </div>
 
-            {/* Your Children */}
-            <div className="bg-white border border-gray-200 rounded-[16px] overflow-hidden shadow-[0_4px_4px_0_rgba(0,0,0,0.06)]">
-              <div className="px-5 py-4 border-b border-gray-100">
-                <h2 className="font-poppins font-bold text-base text-gray-800">
-                  Your Children
-                </h2>
+{/* Your Children — scroll after 3 rows */}
+<div className="bg-white border border-gray-200 rounded-[16px] overflow-hidden shadow-[0_4px_4px_0_rgba(0,0,0,0.06)]">
+  <div className="px-5 py-4 border-b border-gray-100">
+    <h2 className="font-poppins font-bold text-base text-gray-800">
+      Your Children
+    </h2>
+  </div>
+  <div className="overflow-x-auto max-h-[220px] overflow-y-auto">
+    <table className="w-full text-sm font-poppins">
+      <thead className="sticky top-0 z-10">
+        <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
+          <th className="px-5 py-2.5 font-medium">Child</th>
+          <th className="px-3 py-2.5 font-medium">Balance</th>
+          <th className="px-5 py-2.5 font-medium text-right"></th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-gray-100">
+        {(campaign.children || []).map((child) => (
+          <tr key={child.id}>
+            <td className="px-5 py-3.5">
+              <div className="flex items-center gap-3">
+                <span
+                  className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
+                  style={{
+                    backgroundColor: child.color || "#6D5DF6",
+                  }}
+                >
+                  {child.firstName?.charAt(0)?.toUpperCase() || "?"}
+                </span>
+                <span className="font-medium text-gray-800">
+                  {child.firstName}
+                </span>
               </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm font-poppins">
-                  <thead>
-                    <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
-                      <th className="px-5 py-2.5 font-medium">Child</th>
-                      <th className="px-3 py-2.5 font-medium">Balance</th>
-                      <th className="px-5 py-2.5 font-medium text-right"></th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-gray-100">
-                    {(campaign.children || []).map((child) => (
-                      <tr key={child.id}>
-                        <td className="px-5 py-3.5">
-                          <div className="flex items-center gap-3">
-                            <span
-                              className="w-8 h-8 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0"
-                              style={{
-                                backgroundColor: child.color || "#6D5DF6",
-                              }}
-                            >
-                              {child.firstName?.charAt(0)?.toUpperCase() || "?"}
-                            </span>
-                            <span className="font-medium text-gray-800">
-                              {child.firstName}
-                            </span>
-                          </div>
-                        </td>
-                        <td className="px-3 py-3.5 font-semibold text-emrald-green">
-                          ${Number(child.balance || 0).toLocaleString()}
-                        </td>
-                        <td className="px-5 py-3.5 text-right">
-                          <button
-                            type="button"
-                            className="text-xs font-poppins font-semibold text-primary-color bg-primary-light px-3 py-1.5 rounded-md hover:opacity-90 transition"
-                            onClick={() => handleIssueEGift(child.id)}
-                          >
-                            Issue eGift Card
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
+            </td>
+            <td className="px-3 py-3.5 font-semibold text-emrald-green">
+              ${Number(child.balance || 0).toLocaleString()}
+            </td>
+            <td className="px-5 py-3.5 text-right">
+              <button
+                type="button"
+                className="text-xs font-poppins font-semibold text-primary-color bg-primary-light px-3 py-1.5 rounded-md hover:opacity-90 transition"
+                onClick={() => handleIssueEGift(child.id)}
+              >
+                Issue eGift Card
+              </button>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
 
-            {/* Recent Donations */}
-            {/* Recent Donations */}
+{/* Recent Donations — scroll after 4 rows */}
 <div className="bg-white border border-gray-200 rounded-[16px] overflow-hidden shadow-[0_4px_4px_0_rgba(0,0,0,0.06)]">
   <div className="px-5 py-4 border-b border-gray-100 flex items-center justify-between">
     <h2 className="font-poppins font-bold text-base text-gray-800">
@@ -218,9 +217,9 @@ const FamilyDashboard = () => {
     </button>
   </div>
 
-  <div className="overflow-x-auto">
+  <div className="overflow-x-auto max-h-[270px] overflow-y-auto">
     <table className="w-full text-sm font-poppins">
-      <thead>
+      <thead className="sticky top-0 z-10">
         <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
           <th className="px-5 py-2.5 font-medium">Date</th>
           <th className="px-3 py-2.5 font-medium">Donor</th>

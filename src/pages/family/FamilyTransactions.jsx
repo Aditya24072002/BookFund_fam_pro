@@ -56,8 +56,8 @@ const FamilyTransactions = () => {
   }
 
   return (
-    <div className="w-full">
-      <div className="container mx-auto px-2 lg:px-4 py-6 lg:py-10">
+    <div className="w-full min-h-full flex flex-col justify-start">
+      <div className="container mx-auto px-2 lg:px-4 py-3 lg:py-3">
         <div className='container mx-auto   py-2'>
                 <p
                   onClick={() => navigate('/family-dashboard')}
@@ -102,9 +102,9 @@ const FamilyTransactions = () => {
             </button>
           </div>
 
-          <div className="overflow-x-auto">
+<div className="overflow-x-auto max-h-[500px] overflow-y-auto">
   <table className="w-full text-sm font-poppins">
-    <thead>
+    <thead className="sticky top-0 z-10">
       <tr className="bg-[#F5F4FB] text-left text-xs text-gray-500">
         <th className="px-5 py-2.5 font-medium">Date</th>
         <th className="px-3 py-2.5 font-medium">Type</th>

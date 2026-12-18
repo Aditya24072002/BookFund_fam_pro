@@ -201,49 +201,49 @@ const FamilyViewCampaign = () => {
           )}
 
           <p className='font-poppins font-bold text-base text-gray-800 mb-3'>
-            Who would you like to support?
+  Who would you like to support?
+</p>
+<div className='max-h-[525px] overflow-y-auto pr-1 flex flex-col gap-2.5'>
+  {(campaign.children || []).map((child) => {
+    const isSelected = selectedChildId === child.id
+    return (
+      <button
+        key={child.id}
+        type='button'
+        onClick={() => setSelectedChildId(child.id)}
+        className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl border transition text-left ${
+          isSelected
+            ? 'border-primary-color bg-[#F3F0FF]'
+            : 'border-gray-200 hover:border-gray-300 bg-white'
+        }`}
+      >
+        <span
+          className='w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0'
+          style={{ backgroundColor: child.color || '#6D5DF6' }}
+        >
+          {child.firstName?.charAt(0)?.toUpperCase() || '?'}
+        </span>
+        <div className='flex-1 min-w-0'>
+          <p className='font-poppins font-semibold text-gray-800 text-sm'>
+            {child.firstName}
           </p>
-          <div className='flex flex-col gap-2.5'>
-            {(campaign.children || []).map((child) => {
-              const isSelected = selectedChildId === child.id
-              return (
-                <button
-                  key={child.id}
-                  type='button'
-                  onClick={() => setSelectedChildId(child.id)}
-                  className={`flex items-center gap-3 w-full px-4 py-3 rounded-xl border transition text-left ${
-                    isSelected
-                      ? 'border-primary-color bg-[#F3F0FF]'
-                      : 'border-gray-200 hover:border-gray-300 bg-white'
-                  }`}
-                >
-                  <span
-                    className='w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold shrink-0'
-                    style={{ backgroundColor: child.color || '#6D5DF6' }}
-                  >
-                    {child.firstName?.charAt(0)?.toUpperCase() || '?'}
-                  </span>
-                  <div className='flex-1 min-w-0'>
-                    <p className='font-poppins font-semibold text-gray-800 text-sm'>
-                      {child.firstName}
-                    </p>
-                    {child.grade && (
-                      <p className='text-xs text-gray-500 font-poppins'>{child.grade} grade</p>
-                    )}
-                  </div>
-                  <span
-                    className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
-                      isSelected ? 'border-primary-color' : 'border-gray-300'
-                    }`}
-                  >
-                    {isSelected && (
-                      <span className='w-2.5 h-2.5 rounded-full bg-primary-color' />
-                    )}
-                  </span>
-                </button>
-              )
-            })}
-          </div>
+          {child.grade && (
+            <p className='text-xs text-gray-500 font-poppins'>{child.grade} grade</p>
+          )}
+        </div>
+        <span
+          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${
+            isSelected ? 'border-primary-color' : 'border-gray-300'
+          }`}
+        >
+          {isSelected && (
+            <span className='w-2.5 h-2.5 rounded-full bg-primary-color' />
+          )}
+        </span>
+      </button>
+    )
+  })}
+</div>
         </div>
 
         {/* RIGHT – lavender panel */}

@@ -90,11 +90,6 @@ const FamilyCreateBookFund = () => {
               label={<>Your name<span className="text-red-500">*</span></>}
               labelStyle='font-semibold'
             />
-            {/* label={
-  <span className="inline-flex gap-0">
-    Your name<span className="text-red-500">*</span>
-  </span>
-} */}
             <MyInput
               forId='email'
               type='email'
@@ -143,9 +138,15 @@ const FamilyCreateBookFund = () => {
         <div className='border-t border-gray-200 my-5' />
 
         <div className='mb-4'>
-          <p className='font-poppins font-bold text-base text-black mb-3'>Your children<span className="text-red-500">  *</span></p>
-          <p className='font-poppins font-semibold text-sm text-black mb-2'>Child&apos;s first name</p>
-          <div className='flex flex-col gap-3'>
+          <p className='font-poppins font-bold text-base text-black mb-3'>
+            Your children<span className="text-red-500">  *</span>
+          </p>
+          <p className='font-poppins font-semibold text-sm text-black mb-2'>
+            Child&apos;s first name
+          </p>
+
+          {/* Fixed height + scroll after ~4 children */}
+          <div className='max-h-[220px] overflow-y-auto pr-1 flex flex-col gap-3'>
             {children.map((child, index) => (
               <div key={index} className='flex items-center gap-2'>
                 <div className='flex-1'>
@@ -163,7 +164,7 @@ const FamilyCreateBookFund = () => {
                   <button
                     type='button'
                     onClick={() => removeChild(index)}
-                    className='text-gray-400 hover:text-gray-700 p-1'
+                    className='text-gray-400 hover:text-gray-700 p-1 shrink-0'
                     aria-label='Remove child'
                   >
                     <X size={18} />
@@ -172,6 +173,7 @@ const FamilyCreateBookFund = () => {
               </div>
             ))}
           </div>
+
           <button
             type='button'
             onClick={addChild}

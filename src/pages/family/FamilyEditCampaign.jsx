@@ -153,55 +153,59 @@ const FamilyEditCampaign = () => {
           </div>
 
           {/* Children */}
-          <div className='mb-5'>
-            <p className='font-poppins font-bold text-base text-black mb-3'>Your children <span className="text-red-500">*</span></p>
-            <div className='grid grid-cols-[1fr_90px_24px] gap-2 mb-1.5'>
-              <p className='font-poppins font-semibold text-xs text-gray-500'>Child&apos;s first name</p>
-              <p className='font-poppins font-semibold text-xs text-gray-500'>Grade</p>
-              <span />
-            </div>
-            <div className='flex flex-col gap-2.5'>
-              {children.map((child, index) => (
-                <div key={index} className='grid grid-cols-[1fr_90px_24px] gap-2 items-center'>
-                  <input
-                    type='text'
-                    value={child.firstName}
-                    onChange={(e) => handleChildName(index, e.target.value)}
-                    placeholder='First name'
-                    className='border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-sm px-3 py-2.5 bg-white w-full'
-                  />
-                  <select
-                    value={child.grade}
-                    onChange={(e) => handleChildGrade(index, e.target.value)}
-                    className='border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-sm px-2 py-2.5 bg-white w-full'
-                  >
-                    <option value=''>Grade</option>
-                    {GRADE_OPTIONS.map((g) => (
-                      <option key={g} value={g}>
-                        {g}
-                      </option>
-                    ))}
-                  </select>
-                  <button
-                    type='button'
-                    onClick={() => openDeleteConfirm(index)}
-                    className='text-gray-400 hover:text-gray-700 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'
-                    aria-label='Remove child'
-                    disabled={children.length <= 1}
-                  >
-                    <X size={16} />
-                  </button>
-                </div>
-              ))}
-            </div>
-            <button
-              type='button'
-              onClick={addChild}
-              className='text-primary-color font-poppins font-semibold text-sm mt-3 hover:underline'
-            >
-              + Add another child
-            </button>
-          </div>
+         {/* Children */}
+<div className='mb-5'>
+  <p className='font-poppins font-bold text-base text-black mb-3'>Your children <span className="text-red-500">*</span></p>
+  <div className='grid grid-cols-[1fr_90px_24px] gap-2 mb-1.5'>
+    <p className='font-poppins font-semibold text-xs text-gray-500'>Child&apos;s first name</p>
+    <p className='font-poppins font-semibold text-xs text-gray-500'>Grade</p>
+    <span />
+  </div>
+
+  {/* Fixed height for ~4 rows, then scroll */}
+  <div className='max-h-[220px] overflow-y-auto pr-1 flex flex-col gap-2.5'>
+    {children.map((child, index) => (
+      <div key={index} className='grid grid-cols-[1fr_90px_24px] gap-2 items-center'>
+        <input
+          type='text'
+          value={child.firstName}
+          onChange={(e) => handleChildName(index, e.target.value)}
+          placeholder='First name'
+          className='border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-sm px-3 py-2.5 bg-white w-full'
+        />
+        <select
+          value={child.grade}
+          onChange={(e) => handleChildGrade(index, e.target.value)}
+          className='border border-solid border-gray-300 rounded-md outline-none text-gray-700 font-inter text-sm px-2 py-2.5 bg-white w-full'
+        >
+          <option value=''>Grade</option>
+          {GRADE_OPTIONS.map((g) => (
+            <option key={g} value={g}>
+              {g}
+            </option>
+          ))}
+        </select>
+        <button
+          type='button'
+          onClick={() => openDeleteConfirm(index)}
+          className='text-gray-400 hover:text-gray-700 flex items-center justify-center disabled:opacity-40 disabled:cursor-not-allowed'
+          aria-label='Remove child'
+          disabled={children.length <= 1}
+        >
+          <X size={16} />
+        </button>
+      </div>
+    ))}
+  </div>
+
+  <button
+    type='button'
+    onClick={addChild}
+    className='text-primary-color font-poppins font-semibold text-sm mt-3 hover:underline'
+  >
+    + Add another child
+  </button>
+</div>
 
           {/* Message */}
           <div className='mb-6'>
